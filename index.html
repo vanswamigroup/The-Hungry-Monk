@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Concept website mockup for The Hungry Monk, Raisen, with 3D menu cards and a floating dish scene. Prepared by Vanswami.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8D%9C%3C/text%3E%3C/svg%3E">
+<title>The Hungry Monk | Concept Mockup by Vanswami</title>
+<style>
+:root{--bg:#f6f0e6;--ink:#24190f;--sa:#e59a2f;--ma:#7b2d26;--dk:#2a100c;--mo:#4a5d3a;--mut:#6d5a49;--line:#e2d6c3}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:"Segoe UI","Nirmala UI","Noto Sans Devanagari",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.banner{background:var(--ink);color:#f6e7cf;font-size:13px;text-align:center;padding:8px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(246,240,230,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;text-decoration:none;color:var(--ma)}
+nav{display:flex;gap:24px;font-size:15px;color:var(--mut)}
+nav a{text-decoration:none}nav a:hover{color:var(--ma)}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 15px inherit;font-family:inherit;background:var(--sa);color:#2a1604;padding:12px 24px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(229,154,47,.35)}
+.btn.o{background:transparent;color:inherit;border:1.5px solid currentColor;box-shadow:none}
+.btn:focus-visible,.fc:focus-visible{outline:3px solid var(--ma);outline-offset:3px}
+.hero{background:radial-gradient(circle at 80% 20%,rgba(229,154,47,.35),transparent 45%),linear-gradient(160deg,var(--dk),#5a1f19);color:#f9ecd6;padding:70px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,7vw,84px);line-height:1;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:var(--sa)}
+.hi{font-size:22px;color:var(--sa);margin:10px 0 16px}
+.hero p.l{font-size:18px;opacity:.88;max-width:48ch;margin-bottom:24px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.chip{border:1px solid rgba(249,236,214,.3);border-radius:999px;padding:5px 14px;font-size:13px;opacity:.92}
+.scene{perspective:1000px;height:430px;display:grid;place-items:center}
+.stack{position:relative;width:260px;height:340px;transform-style:preserve-3d;transition:transform .18s ease-out}
+.stack.auto{animation:sway 9s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotateX(6deg) rotateY(-16deg)}50%{transform:rotateX(-4deg) rotateY(16deg)}}
+.ly{position:absolute;inset:0;transform-style:preserve-3d}
+.l1{transform:translate3d(-125px,26px,-70px) rotateZ(-8deg)}
+.l2{transform:translate3d(125px,-16px,-10px) rotateZ(7deg)}
+.l3{transform:translate3d(0,36px,90px)}
+.sc{width:100%;height:100%;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 30px 50px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);animation:fl 5s ease-in-out infinite}
+.l2 .sc{animation-delay:-1.6s}.l3 .sc{animation-delay:-3.2s}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.sc b{font-size:96px;font-weight:400;line-height:1}
+.sc span{font-family:Georgia,serif;font-size:21px;font-weight:700;color:#fff}
+.mq{background:var(--ma);color:var(--sa);overflow:hidden;white-space:nowrap;padding:12px 0;font-size:14px;font-weight:700;letter-spacing:.2em}
+.mq div{display:inline-block;animation:mq 32s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:78px 0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,4.6vw,46px);line-height:1.1;margin-bottom:8px}
+h2 em{font-style:normal;color:var(--ma)}
+.sub{color:var(--mut);max-width:60ch;margin-bottom:30px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px}
+.fc{perspective:900px;height:300px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.fi{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.fc.flip .fi{transform:rotateY(180deg)}
+@media(hover:hover){.fc:hover .fi{transform:rotateY(180deg)}}
+.ff,.fb{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;box-shadow:0 18px 36px rgba(60,30,10,.2)}
+.ff{background:linear-gradient(160deg,var(--ma),var(--dk));color:#f9ecd6}
+.ff small{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sa)}
+.ff b{font-size:80px;font-weight:400;line-height:1}
+.ff strong,.fb strong{font-family:Georgia,serif;font-size:24px}
+.fb{background:#fffaf0;border:2px solid var(--sa);transform:rotateY(180deg)}
+.fb p{color:var(--mut);font-size:15px}
+.fb small{color:var(--ma);font-weight:700;font-size:13px}
+.hint{color:var(--mut);font-size:13px;margin-top:18px}
+.alt{background:#efe5d3}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;perspective:1000px}
+.tilt{background:#fffaf0;border:1px solid var(--line);border-radius:22px;padding:30px;transition:transform .15s ease-out,box-shadow .3s;transform-style:preserve-3d;box-shadow:0 14px 30px rgba(60,30,10,.12)}
+.tilt b{display:block;font-size:44px;font-weight:400;transform:translateZ(40px)}
+.tilt h3{font-family:Georgia,serif;font-size:22px;margin:8px 0 4px;transform:translateZ(26px)}
+.tilt p{color:var(--mut);font-size:15px;transform:translateZ(14px)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#fffaf0;border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--ma);margin-bottom:6px}
+.card small{color:var(--mut)}
+.band{background:linear-gradient(120deg,var(--ma),var(--dk));color:#f9ecd6;text-align:center;padding:60px 0}
+.band h2{color:#fff}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;background:var(--ma);color:#fff;text-decoration:none;font-weight:700;padding:14px 20px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.35);display:none}
+footer{background:var(--ink);color:#d9c9b0;padding:30px 0;font-size:14px}
+footer p+p{margin-top:8px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:800px){nav{display:none}.hero .wrap{grid-template-columns:1fr}.scene{height:330px;transform:scale(.78)}.l1{transform:translate3d(-80px,26px,-70px) rotateZ(-8deg)}.l2{transform:translate3d(80px,-16px,-10px) rotateZ(7deg)}.fab{display:block}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="banner">Unofficial concept mockup by Vanswami. Not the café’s official website, and not reviewed or approved by The Hungry Monk.</div>
+<header><div class="wrap">
+<a class="brand" href="#top">The Hungry Monk</a>
+<nav><a href="#menu">3D Menu</a><a href="#vibe">The vibe</a><a href="#visit">Visit us</a></nav>
+<a class="btn" href="tel:+917440968654">Call us</a>
+</div></header>
+
+<main id="top">
+<div class="hero" id="hero"><div class="wrap">
+<div>
+<h1>Eat well.<br><em>Stay a while.</em></h1>
+<p class="hi">द हंगरी मोंक</p>
+<p class="l">A cozy restaurant at Ramleela Gate, Vidisha Road, Raisen. Hakka noodles, chole bhature, kulche, South Indian favourites and more.</p>
+<div class="row"><a class="btn" href="#menu">Explore the 3D menu</a><a class="btn o" href="#visit">Find us</a></div>
+<div class="chips"><span class="chip">Dine-in</span><span class="chip">₹200–400 per person (as listed)</span><span class="chip">4.3 ★ on Google · 60 reviews (as listed)</span></div>
+</div>
+<div class="scene"><div class="stack auto" id="stack">
+<div class="ly l1"><div class="sc" style="background:linear-gradient(160deg,#c9852a,#6b3d0a)"><b>🥞</b><span>South Indian</span></div></div>
+<div class="ly l2"><div class="sc" style="background:linear-gradient(160deg,#a8402f,#4a130c)"><b>🥘</b><span>Chole Bhature</span></div></div>
+<div class="ly l3"><div class="sc" style="background:linear-gradient(160deg,#5d7347,#233019)"><b>🍜</b><span>Hakka Noodles</span></div></div>
+</div></div>
+</div></div>
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="menu"><div class="wrap">
+<h2 class="rv">A menu you can <em>turn over</em></h2>
+<p class="sub rv">Tap or hover on a card to flip it. Dishes shown are ones guests mention publicly. The café’s full menu and prices would go here.</p>
+<div class="fg" id="fg"></div>
+<p class="hint">Concept: real food photos and the full menu with prices would replace these cards.</p>
+</div></section>
+
+<section id="vibe" class="alt"><div class="wrap">
+<h2 class="rv">What guests <em>enjoy</em></h2>
+<p class="sub rv">Themes that come up in public reviews, in our own words. Move your mouse over a card.</p>
+<div class="tg">
+<div class="tilt"><b>🪔</b><h3>A cozy, decorative space</h3><p>Guests often mention the warm, decorative atmosphere.</p></div>
+<div class="tilt"><b>💻</b><h3>For work or leisure</h3><p>Some guests describe it as a comfortable place for both.</p></div>
+<div class="tilt"><b>🙏</b><h3>Polite, attentive staff</h3><p>Friendly service is a theme in many reviews.</p></div>
+</div>
+</div></section>
+
+<section id="visit"><div class="wrap">
+<h2 class="rv">Visit <em>us</em></h2>
+<p class="sub rv">Details come from the café’s public Google listing. Please confirm them before using this design.</p>
+<div class="cards">
+<div class="card"><h3>Address</h3><p>Ramleela Gate, Vidisha Road, Raisen, Madhya Pradesh 464551</p></div>
+<div class="card"><h3>Hours</h3><p>Open until 10:30 PM</p><small>Confirm the full daily hours with the café.</small></div>
+<div class="card"><h3>Phone</h3><p><a href="tel:+917440968654">074409 68654</a></p><small>Dine-in</small></div>
+<div class="card"><h3>Directions</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Hungry+Monk+Raisen" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+</div>
+</div></section>
+
+<div class="band"><div class="wrap">
+<h2>Hungry already?</h2>
+<p style="margin:6px 0 20px;opacity:.9">Call the café to ask about today’s menu.</p>
+<a class="btn" href="tel:+917440968654">Call 074409 68654</a>
+</div></div>
+</main>
+
+<a class="fab" href="tel:+917440968654" aria-label="Call The Hungry Monk">Call</a>
+<footer><div class="wrap">
+<p>Concept mockup prepared by <strong>Vanswami</strong> to show what a website with 3D elements could look like for a local café. The Hungry Monk has not reviewed or approved it.</p>
+<p>Want a website like this? vanswami.group@gmail.com</p>
+</div></footer>
+
+<script>
+var D=[
+{n:'Hakka Noodles',e:'🍜',t:'Guest mention',d:'Wok-tossed Hakka noodles, a dish guests mention often.'},
+{n:'Chole Bhature',e:'🥘',t:'Classic',d:'Spiced chickpea curry with fluffy fried bhature.'},
+{n:'Kulche',e:'🫓',t:'North Indian',d:'Soft kulche, a North Indian favourite.'},
+{n:'South Indian',e:'🥞',t:'Favourites',d:'South Indian dishes from the café’s menu.'},
+{n:'Chef’s picks',e:'⭐',t:'Add here',d:'Add the café’s signature dish and a photo here.'},
+{n:'Full menu',e:'📖',t:'In the café',d:'See the full menu and prices at the café.'}];
+var fg=document.getElementById('fg');
+D.forEach(function(m){
+var b=document.createElement('button');b.type='button';b.className='fc';b.setAttribute('aria-label',m.n+'. Press to flip the card.');
+b.innerHTML='<div class="fi"><div class="ff"><small>'+m.t+'</small><b aria-hidden="true">'+m.e+'</b><strong>'+m.n+'</strong></div><div class="fb"><strong>'+m.n+'</strong><p>'+m.d+'</p><small>Ask the café for today’s price</small></div></div>';
+b.addEventListener('click',function(){b.classList.toggle('flip');});fg.appendChild(b);});
+var mq=document.getElementById('mq'),w='HAKKA NOODLES  ·  CHOLE BHATURE  ·  KULCHE  ·  SOUTH INDIAN  ·  DINE-IN  ·  ';
+mq.textContent=w+w+w+w;
+var st=document.getElementById('stack'),hero=document.getElementById('hero');
+hero.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;st.classList.remove('auto');
+var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+st.style.transform='rotateX('+(-y*18)+'deg) rotateY('+(x*28)+'deg)';});
+hero.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'){st.style.transform='';st.classList.add('auto');}});
+var rm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!rm){
+document.querySelectorAll('.tilt').forEach(function(t){
+t.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+t.style.transform='rotateX('+(-y*16)+'deg) rotateY('+(x*16)+'deg)';t.style.boxShadow='0 24px 44px rgba(60,30,10,.25)';});
+t.addEventListener('pointerleave',function(){t.style.transform='';t.style.boxShadow='';});});
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
+else{document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in');});}}
+</script>
+</body>
+</html>
